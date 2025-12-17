@@ -24,11 +24,12 @@ export interface ApiReturnInterface {
 const VITE_ENVIRONMENT = "DEVELOPMENT";
 
 export const ErrorHandler = (error: Error | AxiosError) => {
+  console.log(error);
   if (error instanceof AxiosError) {
     const errorData = {
-      success: error?.response?.data?.detail?.success ?? false,
-      message: error?.response?.data?.detail?.message ?? "something went wrong",
-      data: error?.response?.data?.detail?.data ?? null,
+      success: error?.response?.data?.success ?? false,
+      message: error?.response?.data?.message ?? "something went wrong",
+      data: error?.response?.data?.data ?? null,
     };
     return errorData;
   } else {
@@ -62,7 +63,7 @@ const multipleFetchApiErrorHandler = (error: any) => {
   }
 };
 export const multipleApiCalling = async (
-  endpointObject: endpointObject[]
+  endpointObject: endpointObject[],
 ): Promise<ApiReturnInterface[]> => {
   const promises = endpointObject.map(async (endPoint) => {
     if (endPoint.protected) {

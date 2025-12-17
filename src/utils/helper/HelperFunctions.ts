@@ -8,7 +8,7 @@ export const storeDataInLocalStorage = (key: string, data: any) => {
 };
 
 export const getDataFromLocalStorage = (
-  key: string
+  key: string,
 ): null | string | object | object[] | string[] => {
   try {
     const localStorageData = localStorage.getItem(key);
@@ -25,7 +25,7 @@ export const getDataFromLocalStorage = (
 };
 
 export const getDataFromSessionStorage = (
-  key: string
+  key: string,
 ): null | string | object | object[] | string[] => {
   try {
     const sessionStorageData = sessionStorage.getItem(key);
@@ -50,7 +50,7 @@ export const isValidEmail = (email: string): boolean => {
 
 export const classNames = (
   defaultClass: string,
-  conditionBasedClass: { [keys: string]: boolean }
+  conditionBasedClass: { [keys: string]: boolean },
 ) => {
   return `${defaultClass} ${Object.keys(conditionBasedClass)
     .filter((key) => conditionBasedClass[key])

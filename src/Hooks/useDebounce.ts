@@ -2,7 +2,7 @@
 import React, { useCallback, useRef } from "react";
 
 export const useDebounce = (
-  callback: (...args: any[]) => void,
+  callback: (...args: unknown[]) => void,
   delay: number = 500
 ) => {
   const callbackRef = useRef(callback);
@@ -13,7 +13,11 @@ export const useDebounce = (
   });
 
   const naiveDebounce = useCallback(
-    (func: (...args: any[]) => void, delayMs: number, ...args: any[]) => {
+    (
+      func: (...args: unknown[]) => void,
+      delayMs: number,
+      ...args: unknown[]
+    ) => {
       if (timerRef.current) {
         clearTimeout(timerRef.current);
       }

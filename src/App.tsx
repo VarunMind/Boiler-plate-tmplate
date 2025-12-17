@@ -1,30 +1,20 @@
-import { useEffect } from "react"
-import { multipleApiCalling, type endpointObject } from "./Helper/api/multipleApi"
-import { useDebounce } from "./Hooks/useDebounce"
-import { useNavigate } from "react-router"
+import { BrowserRouter, Route, Routes } from "react-router";
+import AuthPages from "./pages/auth";
+import Dashboard from "./pages/dashboard";
+import ProtectedLayout from "./routes/ProtectedLayout";
+import ProtectedRoute from "./routes/protectedRoute";
 
 function App() {
-  const navigate = useNavigate()
-  const verifyUser = useDebounce(async () => {
-    const endpointObject: endpointObject[] = [{
-      endPoint: 'app/v1/verify',
-      protected: true,
-      method: 'GET',
-
-    }]
-
-    const response = await multipleApiCalling(endpointObject)
-    const res = response[0]
-
-    if (!res?.success) {
-      navigate('/auth/sign-in')
-    }
-  }, 200)
-
-  useEffect(() => { verifyUser() })
   return (
-    <div>App</div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/auth/*" element={<AuthPages />} />
+        <Route element={<ProtectedLayout path="/auth/sign-in" />}>
+          <Route path="/" element={<ProtectedRoute element={<Dashboard />}/>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
