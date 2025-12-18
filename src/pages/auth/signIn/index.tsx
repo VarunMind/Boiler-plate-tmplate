@@ -42,8 +42,6 @@ function SignIn() {
     setFormData((previous) => ({ ...previous, [name]: value }));
   };
 
-
-
   /* It Is An Debounce function that will call the api to the "/login" endpoint */
   const handelFormSubmitWithDebounce = useDebounce(async () => {
     const endpointObject: endpointObject[] = [
@@ -72,7 +70,6 @@ function SignIn() {
       }, 1100);
     }
   }, 200);
-  
 
   /* It Is An Function That Will Handel The Form Submit But Before That We Will Check That email and the password is verified successfully */
   const handelFormSubmit = async (e: React.FormEvent) => {
@@ -110,8 +107,6 @@ function SignIn() {
       return;
     }
   }, 200);
-
-
 
   /* this is an useEffect that is running the verify user endpoint and to run this function for only one time we are using the userEffectRef so that it run for the one time coz the useEffect fun for the twice in the development */
   useEffect(() => {
@@ -157,8 +152,6 @@ function SignIn() {
                 className="w-full  grow flex flex-col gap-6 lg:gap-8"
                 onSubmit={handelFormSubmit}
               >
-
-
                 <div className="w-full">
                   <Input
                     name="email"
@@ -231,7 +224,6 @@ function SignIn() {
                 </div>
               </form>
             </div>
-           
           </div>
         </div>
       </div>

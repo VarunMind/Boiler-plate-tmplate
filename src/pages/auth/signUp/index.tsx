@@ -105,7 +105,6 @@ We will have the contextApi that we will use for sending the notification when t
               className="w-full grow flex flex-col gap-5 lg:gap-8"
               onSubmit={handelFormSubmit}
             >
-
               <div className="w-full">
                 <Input
                   name="name"
@@ -209,7 +208,6 @@ We will have the contextApi that we will use for sending the notification when t
               </div>
             </form>
           </div>
-         
         </div>
       </div>
     </div>

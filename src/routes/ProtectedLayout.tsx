@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Navigate, Outlet } from "react-router";
 import { multipleApiCalling } from "../utils/helper/api/multipleApi";
 import { useDebounce } from "../hooks/useDebounce";
+import { clearLocalSessionStorage } from "../utils/helper/HelperFunctions";
 /*
 this is the file that will wrap all the file that can't be accessed with out thee propr authentication it will the backend api like "/verify" for only one time and once the backend approve it then and only the the user can access the routes wrapped inside this 
 */
@@ -23,9 +24,11 @@ function ProtectedLayout({ path }: { path: string }) {
       if (response[0]?.success) {
         setIsVerified(true);
       } else {
+        clearLocalSessionStorage();
         setIsVerified(false);
       }
     } catch {
+      clearLocalSessionStorage();
       setIsVerified(false);
     }
   }, 200);

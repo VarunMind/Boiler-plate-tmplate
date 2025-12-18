@@ -4,8 +4,9 @@ import {
   clearLocalSessionStorage,
   getDataFromLocalStorage,
   getDataFromSessionStorage,
-  unauthorizedStatusCodes,
 } from "../HelperFunctions";
+import { unauthorizedStatusCodes } from "../../constant/constants";
+import { EnvConfig } from "../../../config/EnvConfig";
 
 export interface endpointObject {
   endPoint: string;
@@ -82,7 +83,7 @@ export const multipleApiCalling = async (
         headers.Authorization = authToken;
       }
 
-      const url = `http://localhost:300/${endPoint.endPoint}`;
+      const url = `${EnvConfig.BACKEND_BASE_URL}${endPoint.endPoint}`;
 
       const config: any = {
         method: endPoint.method,
@@ -101,7 +102,7 @@ export const multipleApiCalling = async (
         return multipleFetchApiErrorHandler(error);
       }
     } else {
-      const url = `http://localhost:300/${endPoint.endPoint}`;
+      const url = `${EnvConfig.BACKEND_BASE_URL}${endPoint.endPoint}`;
       const config: any = {
         method: endPoint.method,
         url,

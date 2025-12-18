@@ -10,7 +10,10 @@ function App() {
       <Routes>
         <Route path="/auth/*" element={<AuthPages />} />
         <Route element={<ProtectedLayout path="/auth/sign-in" />}>
-          <Route path="/" element={<ProtectedRoute element={<Dashboard />}/>} />
+          <Route
+            path="/"
+            element={<ProtectedRoute element={<Dashboard />} />}
+          />
         </Route>
       </Routes>
     </BrowserRouter>

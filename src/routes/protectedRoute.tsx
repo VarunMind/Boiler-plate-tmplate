@@ -1,4 +1,5 @@
 import {
+  clearLocalSessionStorage,
   getDataFromLocalStorage,
   getDataFromSessionStorage,
 } from "../utils/helper/HelperFunctions";
@@ -8,6 +9,9 @@ function ProtectedRoute({ element }: { element: React.ReactElement }) {
   const isAuthenticated =
     getDataFromLocalStorage("AuthToken") ||
     getDataFromSessionStorage("AuthToken");
+  if (!isAuthenticated) {
+    clearLocalSessionStorage();
+  }
   return typeof isAuthenticated === "string" &&
     isAuthenticated?.trim() !== "" ? (
     element

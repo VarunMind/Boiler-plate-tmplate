@@ -1,10 +1,10 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useCallback, useRef } from "react";
 
 export const useDebounce = (
   callback: (...args: unknown[]) => void,
   delay: number = 500
 ) => {
+  console.log(callback);
   const callbackRef = useRef(callback);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -30,8 +30,9 @@ export const useDebounce = (
 
   return React.useMemo(
     () =>
-      (...args: any) =>
-        naiveDebounce(callbackRef.current, delay, ...args),
+      (...args: unknown[]) => {
+        return naiveDebounce(callbackRef.current, delay, ...args);
+      },
     [delay, naiveDebounce]
   );
 };
