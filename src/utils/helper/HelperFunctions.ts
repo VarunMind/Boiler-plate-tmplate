@@ -7,6 +7,12 @@ export const storeDataInLocalStorage = (key: string, data: any) => {
 
   localStorage.setItem(key, storeData);
 };
+
+export const storeDataInSessionStorage = (key: string, data: any) => {
+  const storeData = typeof data == "string" ? data : JSON.stringify(data);
+
+  sessionStorage.setItem(key, storeData);
+};
 // this is the the global function that get the data from the local storage
 export const getDataFromLocalStorage = (
   key: string,

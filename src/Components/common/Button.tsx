@@ -26,7 +26,7 @@ function Button({
       type={type}
       className={twMerge(
         clsx(
-          "disabled:opacity-75 disabled:cursor-not-allowed font-poppins cursor-pointer",
+          "disabled:opacity-75 disabled:cursor-not-allowed font-nunito-sans cursor-pointer",
           className,
         ),
       )}

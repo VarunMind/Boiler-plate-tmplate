@@ -19,8 +19,10 @@
 
   --auth-pages-bg: #4880ff;
   --main-primary-color: #ffffff;
-  --primary-text-color: #000000;
-  --secondary-text-color: #000000aa;
+  --primary-text-color: #202224;
+  --secondary-text-color: rgba(0, 0, 0, 0.6);
+  --input-bg:#F1F4F9;
+  --input-border:#D8D8D8;
 }
 
 /* Change autofill background color for WebKit/Blink browsers (Chrome, Safari, Opera, Edge) */

@@ -103,7 +103,7 @@ function DropDown({
           <button
             type="button"
             className={classNames(
-              "w-full text-left text-sm px-3 py-1 font-poppins flex items-center gap-2",
+              "w-full text-left text-sm px-3 py-1 font-nunito-sans flex items-center gap-2",
               {
                 "bg-gray-200": dropDownSelectedValue == value?.country_code,
                 "hover:bg-gray-100":
@@ -113,10 +113,10 @@ function DropDown({
             onClick={() => handelDropdownValueChange(value)}
           >
             <span>{value?.country_flag}</span>
-            <span className="text-nowrap font-poppins text-ellipsis overflow-hidden">
+            <span className="text-nowrap font-nunito-sans text-ellipsis overflow-hidden">
               {value.country_name}
             </span>
-            <span className="text-black/50 font-poppins font-medium">
+            <span className="text-black/50 font-nunito-sans font-medium">
               ({value.country_code})
             </span>
           </button>
@@ -134,7 +134,7 @@ function DropDown({
           <button
             type="button"
             className={classNames(
-              "w-full text-left font-poppins text-sm px-3 py-1",
+              "w-full text-left font-nunito-sans text-sm px-3 py-1",
               {
                 "bg-gray-200": dropDownSelectedValue == value,
                 "hover:bg-gray-100": dropDownSelectedValue != value,

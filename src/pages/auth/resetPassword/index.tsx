@@ -87,28 +87,29 @@ function ResetPassword() {
       </div>
 
       <div className="w-full h-full absolute z-50 flex flex-col items-center justify-center top-0 left-0 p-4">
-        <div className="max-w-lg bg-(--main-primary-color) p-5 md:p-10 rounded-2xl w-full overflow-hidden">
+        <div className="max-w-157.5 bg-(--main-primary-color) p-6 py-10 md:p-10 lg:p-12 xl:p-14 rounded-2xl w-full overflow-hidden">
           <div className="w-full flex flex-col gap-6 lg:gap-8">
             <div className="flex w-full flex-col items-center justify-center gap-3">
-              <h1 className="font-poppins font-semibold text-xl md:text-2xl lg:text-3xl text-(--primary-text-color) text-center">
+              <h1 className="font-nunito-sans font-semibold text-xl md:text-2xl lg:text-3xl text-(--primary-text-color) text-center">
                 Reset Password
               </h1>
-              <p className="font-poppins font-medium text-sm md:text-base text-(--secondary-text-color) text-center">
+              <p className="font-nunito-sans font-medium text-sm md:text-base text-(--primary-text-color) text-center">
                 Please Enter A New Strong Password That Is Different From The
                 Previous One
               </p>
             </div>
             <form
-              className="w-full flex flex-col gap-6 grow lg:gap-8"
+              className="w-full  grow flex flex-col gap-6 lg:gap-8"
               onSubmit={handelFormSubmit}
             >
               <div className="w-full">
                 <Input
                   name="password"
-                  className="border border-(--primary-text-color) rounded-lg"
-                  type="text"
+                  className=""
+                  type="password"
                   label="Enter Password"
-                  placeHolder="example@gmail.com"
+                  placeHolder="Enter Your Password"
+                  viewPasswordBtn
                   showError={showError}
                   setValue={setPassword}
                   value={password}
@@ -116,7 +117,7 @@ function ResetPassword() {
                   errorMessage={
                     showError
                       ? password?.trim() == ""
-                        ? "this is an required field"
+                        ? "This is a required field."
                         : ""
                       : ""
                   }
@@ -125,10 +126,11 @@ function ResetPassword() {
               <div className="w-full">
                 <Input
                   name="re-enter-password"
-                  className="border border-(--primary-text-color) rounded-lg"
-                  type="text"
+                  className=""
+                  type="password"
                   label="Re Enter Password"
-                  placeHolder="example@gmail.com"
+                  placeHolder="Re Enter Password"
+                  viewPasswordBtn
                   showError={showError}
                   setValue={setReEnterPassword}
                   value={reEnterPassword}
@@ -136,7 +138,7 @@ function ResetPassword() {
                   errorMessage={
                     showError
                       ? reEnterPassword?.trim() == ""
-                        ? "this field is required"
+                        ? "This is a required field."
                         : reEnterPassword?.trim() !== password?.trim()
                           ? "the password is not matching"
                           : ""
@@ -145,7 +147,7 @@ function ResetPassword() {
                 />
               </div>
 
-              <div className="w-full">
+              <div className="w-full max-w-105 mx-auto pt-2 md:pt-4 lg:pt-6">
                 <Button
                   type="submit"
                   className="w-full bg-(--auth-pages-bg) rounded-lg text-white px-5 py-2.5 font-bold cursor-pointer text-sm md:text-base xl:text-xl"

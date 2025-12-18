@@ -3,6 +3,7 @@ import AuthPages from "./pages/auth";
 import Dashboard from "./pages/dashboard";
 import ProtectedLayout from "./routes/ProtectedLayout";
 import ProtectedRoute from "./routes/protectedRoute";
+import { RedirectToSignInPage } from "./utils/helper/Helper";
 
 function App() {
   return (
@@ -15,6 +16,8 @@ function App() {
             element={<ProtectedRoute element={<Dashboard />} />}
           />
         </Route>
+
+        <Route path="*" element={<RedirectToSignInPage />} />
       </Routes>
     </BrowserRouter>
   );

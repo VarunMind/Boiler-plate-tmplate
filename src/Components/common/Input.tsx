@@ -1,6 +1,6 @@
 import clsx from "clsx";
-import React, { type SetStateAction } from "react";
-import { FaStarOfLife } from "react-icons/fa";
+import React, { useState, type SetStateAction } from "react";
+import { FaEye, FaEyeSlash, FaStarOfLife } from "react-icons/fa";
 import { twMerge } from "tailwind-merge";
 import DropDown from "./DropDown";
 import type { countryObject } from "../../interface/interface";
@@ -23,6 +23,7 @@ function Input({
   dropDownSelectedValue,
   setDropDownSelectedValue,
   countryDropDownMaxHeight,
+  viewPasswordBtn = false,
 }: {
   name: string;
   label?: string;
@@ -41,7 +42,9 @@ function Input({
   dropDownSelectedValue?: string | number;
   setDropDownSelectedValue?: React.Dispatch<SetStateAction<string | number>>;
   countryDropDownMaxHeight?: number;
+  viewPasswordBtn?: boolean,
 }) {
+  const [isToggled, setIsToggled] = useState<boolean>(false);
   const updateValue = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
     const basicRegex = /^[^|+=:;?]*$/;
@@ -65,7 +68,7 @@ function Input({
       {label && (
         <label
           htmlFor=""
-          className="pb-1.5 inline-block text-xs md:text-sm  text-(--primary-text-color) font-normal font-poppins"
+          className="pb-3.5 inline-block text-sm  text-(--primary-text-color) font-normal font-nunito-sans lg:text-base xl:text-lg"
         >
           <span className="flex gap-1">
             <span>{label}</span>
@@ -89,7 +92,7 @@ function Input({
         )}
         <div
           className={clsx(
-            "bg-[#F1F4F9]!  w-full relative focus-within:border-black/80 font-poppins overflow-hidden text-(--primary-text-color)!",
+            "bg-(--input-bg)!  w-full relative focus-within:border-black/80 font-nunito-sans overflow-hidden text-(--primary-text-color)! border border-(--input-border) rounded-lg",
             className,
           )}
           style={{
@@ -97,32 +100,44 @@ function Input({
               showError && errorMessage
                 ? "1px solid red"
                 : disabled
-                  ? "1px solid #7fab98"
+                  ? "1px solid #99a1af"
                   : "",
           }}
         >
           <input
             name={name}
-            type={type == "number" ? "text" : type}
-            value={typeof value == "string" ? value : ""}
+            type={isToggled ? 'text' : type == 'number' ? 'text' : type}
             onChange={setValue ? updateValue : onChange}
             placeholder={placeHolder}
             className={twMerge(
               clsx(
-                "border border-gray-500  px-5 py-2 bg-transparent! w-full  text-black focus:outline-none focus:ring-1 focus:ring-offset-0 focus:ring-[#191A23] font-space-grotesk text-sm md:text-base border-none! placeholder:text-gray-500 disabled:bg-[#7fab98]/15 disabled:border disabled:border-[#7fab98] disabled:cursor-not-allowed font-poppins",
+                "border-none! w-full px-5 py-3 font-nunito-sans text-base font-semibold disabled:bg-gray-200 focus:border-0 focus:ring-0 focus:outline-0",
                 className,
               ),
             )}
+            value={typeof value == 'string' ? value : ''}
             style={{
               border: 0,
               color: "black",
             }}
             disabled={disabled}
           />
+          {type === 'password' && viewPasswordBtn ? (
+            <span
+              className='cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 inline-block text-lg z-10 text-black'
+              onClick={() => setIsToggled(!isToggled)}
+            >
+              {isToggled ? (
+                <FaEye className='transition-all' />
+              ) : (
+                <FaEyeSlash className='transition-all' />
+              )}
+            </span>
+          ) : null}
         </div>
       </div>
       {showError && errorMessage && (
-        <span className="text-rose-600  text-xs  mt-1 block px-1.5 font-poppins">
+        <span className="text-rose-600  text-xs  mt-1 block px-1.5 font-nunito-sans">
           {errorMessage}
         </span>
       )}
